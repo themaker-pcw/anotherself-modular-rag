@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anotherself-rag"
+version = "0.1.0"
+description = "Modular RAG Library with Advanced PDF Processing (OCR, Structure Analysis, Visual Preservation)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Another Self"}
+]
+keywords = ["rag", "pdf", "ocr", "paddleocr", "document-processing", "langchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "paddleocr>=3.3.0",
+    "paddlepaddle-gpu>=3.0.0",
+    "pymupdf>=1.23.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0,<2.0.0",
+    "opencv-python>=4.8.0",
+    "langchain-core>=0.1.0",
+    "langchain-text-splitters>=0.0.1",
+]
+
+[project.optional-dependencies]
+# Structure Analysis 기능 (고급 기능)
+structure = [
+    "paddlex[ocr-core]>=3.0.0",
+    "python-bidi>=0.4.2",
+    "python-docx>=0.8.11",
+]
+
+# 개발용 패키지
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+# 모든 기능 포함
+all = [
+    "paddlex[ocr-core]>=3.0.0",
+    "python-bidi>=0.4.2",
+    "python-docx>=0.8.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/anotherself-rag"
+Documentation = "https://github.com/yourusername/anotherself-rag/blob/main/README.md"
+Repository = "https://github.com/yourusername/anotherself-rag"
+Issues = "https://github.com/yourusername/anotherself-rag/issues"
+
+[tool.setuptools]
+packages = ["AnotherSelf_Rag", "AnotherSelf_Rag.loaders"]
+
+[tool.setuptools.package-data]
+AnotherSelf_Rag = ["py.typed"]
