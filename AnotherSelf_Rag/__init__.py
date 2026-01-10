@@ -24,6 +24,16 @@ from .loaders import (
     create_searchable_pdf,
 )
 
+from .retriever import (
+    # Web Crawler & Scraper
+    AsyncCrawlScraper,
+    CrawlConfig,
+    ScrapeRule,
+    PageData,
+    DataSaver,
+    quick_scrape,
+)
+
 __all__ = [
     # PDF Loader
     "AnotherPDFLoader",
@@ -40,4 +50,11 @@ __all__ = [
     "VisualPageResult",
     "VisualPDFResult",
     "create_searchable_pdf",
+    # Web Crawler & Scraper
+    "AsyncCrawlScraper",
+    "CrawlConfig",
+    "ScrapeRule",
+    "PageData",
+    "DataSaver",
+    "quick_scrape",
 ]
