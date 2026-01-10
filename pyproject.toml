@@ -36,6 +36,7 @@ dependencies = [
     "opencv-python>=4.8.0",
     "langchain-core>=0.1.0",
     "langchain-text-splitters>=0.0.1",
+    "langchain-community>=0.1.0",
 ]
 
 [project.optional-dependencies]

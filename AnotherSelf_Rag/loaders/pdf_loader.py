@@ -7,20 +7,24 @@ Project: AnotherSelf_Rag
 """
 
 # ============================================================
-# Monkey Patch for PaddlePaddle API Compatibility
-# paddlepaddle 2.6.x와 paddlex 3.3.x 간의 API 비호환성 해결
+# 환경변수 및 호환성 패치 (가장 먼저 실행)
 # ============================================================
-try:
-    import paddle.base.libpaddle as libpaddle
+import os
+import sys
 
-    if not hasattr(libpaddle.AnalysisConfig, "set_optimization_level"):
+# PaddleX 환경변수 설정 (모델 호스터 연결 체크 비활성화)
+os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
 
-        def _set_optimization_level(self, level):
-            pass  # Dummy implementation
+# langchain 호환성 패치 (PaddleX/PaddleOCR이 구버전 langchain API를 사용함)
+# - langchain.docstore -> langchain_community.docstore
+# - langchain.text_splitter -> langchain_text_splitters
+from langchain_community import docstore
+import langchain_community.docstore.document as docstore_document
+import langchain_text_splitters
 
-        libpaddle.AnalysisConfig.set_optimization_level = _set_optimization_level
-except ImportError:
-    pass
+sys.modules["langchain.docstore"] = docstore
+sys.modules["langchain.docstore.document"] = docstore_document
+sys.modules["langchain.text_splitter"] = langchain_text_splitters
 # ============================================================
 
 import fitz  # PyMuPDF
