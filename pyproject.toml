@@ -69,7 +69,7 @@ Repository = "https://github.com/yourusername/anotherself-rag"
 Issues = "https://github.com/yourusername/anotherself-rag/issues"
 
 [tool.setuptools]
-packages = ["AnotherSelf_Rag", "AnotherSelf_Rag.loaders"]
+packages = ["anotherself_rag", "anotherself_rag.loaders"]
 
 [tool.setuptools.package-data]
-AnotherSelf_Rag = ["py.typed"]
+anotherself_rag = ["py.typed"]
